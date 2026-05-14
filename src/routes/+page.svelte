@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Hero from '$lib/components/landing/sections/Hero.svelte';
+	import Video from '$lib/components/landing/sections/Video.svelte';
 	import Recognition from '$lib/components/landing/sections/Recognition.svelte';
 	import ValueProp from '$lib/components/landing/sections/ValueProp.svelte';
 	import ProgramPanel from '$lib/components/landing/sections/ProgramPanel.svelte';
@@ -11,6 +12,7 @@
 
 <main class="min-h-screen bg-[#ecf8ff] text-[#0a2040]">
 	<Hero />
+	<Video />
 	<Recognition />
 	<ValueProp />
 	<ProgramPanel />
