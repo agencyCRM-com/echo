@@ -11,5 +11,3 @@
 		<HeroCard />
 	</div>
 </section>
-
-// change to push to vercel
