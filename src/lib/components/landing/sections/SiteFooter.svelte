@@ -40,9 +40,9 @@
 				</div>
 
 				<nav class="flex flex-col gap-3 text-[13px] text-white/80">
-					<a href="#!" class="transition hover:text-white">About</a>
+					<a href={resolve('/about')} class="transition hover:text-white">About</a>
 					<a href="#!" class="transition hover:text-white">Resources</a>
-					<a href="#!" class="transition hover:text-white">Contact</a>
+					<a href={resolve('/contact')} class="transition hover:text-white">Contact</a>
 				</nav>
 			</div>
 

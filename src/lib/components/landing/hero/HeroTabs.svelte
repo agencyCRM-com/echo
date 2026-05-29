@@ -1,41 +1,41 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import type { RouteHref } from '$lib/content/landing';
 
 	type Tab = {
 		label: string;
-		href: RouteHref;
-		active?: boolean;
+		href: string;
 	};
 
 	type Props = {
 		tabs?: Tab[];
+		active?: string;
 	};
 
 	const defaultTabs: Tab[] = [
-		{ label: 'Homepage', href: '/#!', active: true },
-		{ label: 'About', href: '/#!' },
-		{ label: 'Contact Us', href: '/#!' },
-		{ label: 'Inquire Now', href: '/#!' }
+		{ label: 'Homepage', href: '/' },
+		{ label: 'About', href: '/about' },
+		{ label: 'Contact Us', href: '/contact' },
+		{ label: 'Inquire Now', href: '/inquire' }
 	];
 
-	let { tabs = defaultTabs }: Props = $props();
+	let { tabs = defaultTabs, active = 'Homepage' }: Props = $props();
 </script>
 
 <div
 	class="grid grid-cols-2 bg-[#EEEEEE] text-[11px] font-bold uppercase sm:grid-cols-4 sm:text-sm"
 >
 	{#each tabs as tab, i (tab.label)}
+		{@const isActive = tab.label === active}
 		<a
-			href={resolve(tab.href)}
-			aria-current={tab.active ? 'page' : undefined}
+			href={resolve(tab.href as '/')}
+			aria-current={isActive ? 'page' : undefined}
 			class={[
 				'flex h-[44px] items-center justify-center tracking-[0.22em] transition',
-				tab.active
+				isActive
 					? 'bg-[#0665B6] text-white shadow-[inset_0_-1px_0_0_#0665B6]'
 					: 'text-[#0665B6]/60 hover:text-[#0665B6]',
-				tab.active && i === 0 && 'rounded-tl-2xl rounded-tr-2xl sm:rounded-tr-none',
-				tab.active && i === tabs.length - 1 && 'rounded-tr-2xl'
+				isActive && i === 0 && 'rounded-tl-2xl rounded-tr-2xl sm:rounded-tr-none',
+				isActive && i === tabs.length - 1 && 'rounded-tr-2xl'
 			]}
 		>
 			{tab.label}
