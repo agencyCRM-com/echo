@@ -17,7 +17,11 @@
 	let company = $state('');
 	let accounts = $state('');
 	let notes = $state('');
+	let honeypot = $state('');
 	let status = $state<'idle' | 'submitting' | 'success' | 'error'>('idle');
+
+	// When the form was rendered — used to reject bot-speed submissions.
+	const startedAt = Date.now();
 
 	function toggleType(type: string) {
 		if (selectedTypes.includes(type)) {
@@ -31,18 +35,21 @@
 		e.preventDefault();
 		status = 'submitting';
 		try {
-			await submitToSheet({
-				formType: 'inquiry',
-				firstName,
-				lastName,
-				email,
-				phone,
-				state: stateProvince,
-				company,
-				accounts,
-				businessTypes: selectedTypes.join(', '),
-				notes
-			});
+			await submitToSheet(
+				{
+					formType: 'inquiry',
+					firstName,
+					lastName,
+					email,
+					phone,
+					state: stateProvince,
+					company,
+					accounts,
+					businessTypes: selectedTypes.join(', '),
+					notes
+				},
+				{ honeypot, startedAt }
+			);
 			status = 'success';
 		} catch {
 			status = 'error';
@@ -160,6 +167,18 @@
 				</div>
 
 				<form class="mt-6 space-y-5" onsubmit={handleSubmit}>
+					<!-- Honeypot: hidden from real users, bots fill it and get dropped -->
+					<div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+						<label for="company_website">Company website</label>
+						<input
+							id="company_website"
+							type="text"
+							bind:value={honeypot}
+							tabindex="-1"
+							autocomplete="off"
+						/>
+					</div>
+
 					<!-- Name -->
 					<div class="grid grid-cols-2 gap-4">
 						<div>

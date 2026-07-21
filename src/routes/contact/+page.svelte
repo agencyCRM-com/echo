@@ -14,22 +14,29 @@
 	let phone = $state('');
 	let topic = $state('');
 	let message = $state('');
+	let honeypot = $state('');
 	let status = $state<'idle' | 'submitting' | 'success' | 'error'>('idle');
+
+	// When the form was rendered — used to reject bot-speed submissions.
+	const startedAt = Date.now();
 
 	async function handleSubmit(e: SubmitEvent) {
 		e.preventDefault();
 		status = 'submitting';
 		try {
-			await submitToSheet({
-				formType: 'contact',
-				firstName,
-				lastName,
-				email,
-				company,
-				phone,
-				topic,
-				message
-			});
+			await submitToSheet(
+				{
+					formType: 'contact',
+					firstName,
+					lastName,
+					email,
+					company,
+					phone,
+					topic,
+					message
+				},
+				{ honeypot, startedAt }
+			);
 			status = 'success';
 		} catch {
 			status = 'error';
@@ -235,6 +242,18 @@
 				</p>
 
 				<form class="mt-6 space-y-5" onsubmit={handleSubmit}>
+					<!-- Honeypot: hidden from real users, bots fill it and get dropped -->
+					<div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+						<label for="company_website">Company website</label>
+						<input
+							id="company_website"
+							type="text"
+							bind:value={honeypot}
+							tabindex="-1"
+							autocomplete="off"
+						/>
+					</div>
+
 					<div class="grid grid-cols-2 gap-4">
 						<div>
 							<label
