@@ -42,10 +42,10 @@
 		</a>
 	{/each}
 
-	<!-- Dealer Portal: styled as a button, distinct from the nav tabs -->
+	<!-- Dealer Portal: matches the other nav tabs -->
 	<a
 		href={resolve('/dealer')}
-		class="col-span-2 flex h-[44px] items-center justify-center gap-1.5 bg-[#0a1428] tracking-[0.18em] text-white transition hover:bg-[#11203d] sm:col-span-1"
+		class="col-span-2 flex h-[44px] items-center justify-center tracking-[0.22em] text-[#0665B6]/60 transition hover:text-[#0665B6] sm:col-span-1"
 	>
 		Dealer Portal
 	</a>
