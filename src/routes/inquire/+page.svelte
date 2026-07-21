@@ -3,16 +3,49 @@
 	import HeroCard from '$lib/components/landing/hero/HeroCard.svelte';
 	import SiteFooter from '$lib/components/landing/sections/SiteFooter.svelte';
 	import { inquireContent } from '$lib/content/landing';
+	import { submitToSheet } from '$lib/forms';
 
 	const { hero, benefits, partners, form, nextSteps } = inquireContent;
 
 	let selectedTypes = $state<string[]>(['Security integrator']);
+
+	let firstName = $state('');
+	let lastName = $state('');
+	let email = $state('');
+	let phone = $state('');
+	let stateProvince = $state('');
+	let company = $state('');
+	let accounts = $state('');
+	let notes = $state('');
+	let status = $state<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
 	function toggleType(type: string) {
 		if (selectedTypes.includes(type)) {
 			selectedTypes = selectedTypes.filter((t) => t !== type);
 		} else {
 			selectedTypes = [...selectedTypes, type];
+		}
+	}
+
+	async function handleSubmit(e: SubmitEvent) {
+		e.preventDefault();
+		status = 'submitting';
+		try {
+			await submitToSheet({
+				formType: 'inquiry',
+				firstName,
+				lastName,
+				email,
+				phone,
+				state: stateProvince,
+				company,
+				accounts,
+				businessTypes: selectedTypes.join(', '),
+				notes
+			});
+			status = 'success';
+		} catch {
+			status = 'error';
 		}
 	}
 </script>
@@ -126,7 +159,7 @@
 					{/each}
 				</div>
 
-				<form class="mt-6 space-y-5" onsubmit={(e) => e.preventDefault()}>
+				<form class="mt-6 space-y-5" onsubmit={handleSubmit}>
 					<!-- Name -->
 					<div class="grid grid-cols-2 gap-4">
 						<div>
@@ -139,6 +172,7 @@
 							<input
 								id="firstName"
 								type="text"
+								bind:value={firstName}
 								placeholder="Jane"
 								required
 								class="mt-1.5 h-[42px] w-full rounded-md border border-[#0a2040]/12 bg-[#ecf8ff]/50 px-3.5 text-[14px] text-[#0a1428] placeholder:text-[#0a2040]/30 focus:border-[#0665B6] focus:outline-none"
@@ -154,6 +188,7 @@
 							<input
 								id="lastName"
 								type="text"
+								bind:value={lastName}
 								placeholder="Smith"
 								required
 								class="mt-1.5 h-[42px] w-full rounded-md border border-[#0a2040]/12 bg-[#ecf8ff]/50 px-3.5 text-[14px] text-[#0a1428] placeholder:text-[#0a2040]/30 focus:border-[#0665B6] focus:outline-none"
@@ -169,6 +204,7 @@
 						<input
 							id="email"
 							type="email"
+							bind:value={email}
 							placeholder="jane@yourcompany.com"
 							required
 							class="mt-1.5 h-[42px] w-full rounded-md border border-[#0a2040]/12 bg-[#ecf8ff]/50 px-3.5 text-[14px] text-[#0a1428] placeholder:text-[#0a2040]/30 focus:border-[#0665B6] focus:outline-none"
@@ -184,6 +220,7 @@
 							<input
 								id="phone"
 								type="tel"
+								bind:value={phone}
 								placeholder="(555) 000-0000"
 								required
 								class="mt-1.5 h-[42px] w-full rounded-md border border-[#0a2040]/12 bg-[#ecf8ff]/50 px-3.5 text-[14px] text-[#0a1428] placeholder:text-[#0a2040]/30 focus:border-[#0665B6] focus:outline-none"
@@ -195,10 +232,14 @@
 							</label>
 							<select
 								id="state"
+								bind:value={stateProvince}
 								required
 								class="mt-1.5 h-[42px] w-full min-w-[120px] appearance-none rounded-md border border-[#0a2040]/12 bg-[#ecf8ff]/50 px-3.5 text-[14px] text-[#0a2040]/45 focus:border-[#0665B6] focus:outline-none"
 							>
 								<option value="" disabled selected>Select...</option>
+								{#each form.states as st}
+									<option value={st}>{st}</option>
+								{/each}
 							</select>
 						</div>
 					</div>
@@ -211,6 +252,7 @@
 						<input
 							id="company"
 							type="text"
+							bind:value={company}
 							placeholder="Smith Security Solutions"
 							required
 							class="mt-1.5 h-[42px] w-full rounded-md border border-[#0a2040]/12 bg-[#ecf8ff]/50 px-3.5 text-[14px] text-[#0a1428] placeholder:text-[#0a2040]/30 focus:border-[#0665B6] focus:outline-none"
@@ -224,6 +266,7 @@
 						</label>
 						<select
 							id="accounts"
+							bind:value={accounts}
 							class="mt-1.5 h-[42px] w-full appearance-none rounded-md border border-[#0a2040]/12 bg-[#ecf8ff]/50 px-3.5 text-[14px] text-[#0a2040]/45 focus:border-[#0665B6] focus:outline-none"
 						>
 							<option value="" disabled selected>Select range...</option>
@@ -264,6 +307,7 @@
 						</label>
 						<textarea
 							id="notes"
+							bind:value={notes}
 							rows={3}
 							placeholder="Tell us about your business, current services, or questions about the program."
 							class="mt-1.5 w-full resize-none rounded-md border border-[#0a2040]/12 bg-[#ecf8ff]/50 px-3.5 py-3 text-[14px] leading-normal text-[#0a1428] placeholder:text-[#0a2040]/30 focus:border-[#0665B6] focus:outline-none"
@@ -273,11 +317,28 @@
 					<!-- Submit -->
 					<button
 						type="submit"
-						class="inline-flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#0a1428] text-[14px] font-semibold text-white transition hover:bg-[#11203d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0665B6]"
+						disabled={status === 'submitting' || status === 'success'}
+						class="inline-flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#0a1428] text-[14px] font-semibold text-white transition hover:bg-[#11203d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0665B6] disabled:cursor-not-allowed disabled:opacity-60"
 					>
-						{form.submitLabel}
-						<span aria-hidden="true">&rarr;</span>
+						{#if status === 'submitting'}
+							Submitting…
+						{:else if status === 'success'}
+							Application received ✓
+						{:else}
+							{form.submitLabel}
+							<span aria-hidden="true">&rarr;</span>
+						{/if}
 					</button>
+
+					{#if status === 'success'}
+						<p class="text-center text-[12px] font-medium text-[#0665B6]">
+							Thanks! We'll reach out within 1 business day.
+						</p>
+					{:else if status === 'error'}
+						<p class="text-center text-[12px] font-medium text-[#c44b2b]">
+							Something went wrong. Please try again or email hello@echoactivevideo.com.
+						</p>
+					{/if}
 
 					<p class="text-center text-[11px] leading-normal text-[#0a2040]/40">
 						{form.disclaimer}
