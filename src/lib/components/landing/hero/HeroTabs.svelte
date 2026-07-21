@@ -22,7 +22,7 @@
 </script>
 
 <div
-	class="grid grid-cols-2 bg-[#EEEEEE] text-[11px] font-bold uppercase sm:grid-cols-4 sm:text-sm"
+	class="grid grid-cols-2 bg-[#EEEEEE] text-[11px] font-bold uppercase sm:grid-cols-5 sm:text-sm"
 >
 	{#each tabs as tab, i (tab.label)}
 		{@const isActive = tab.label === active}
@@ -41,4 +41,12 @@
 			{tab.label}
 		</a>
 	{/each}
+
+	<!-- Dealer Portal: styled as a button, distinct from the nav tabs -->
+	<a
+		href={resolve('/dealer')}
+		class="col-span-2 flex h-[44px] items-center justify-center gap-1.5 bg-[#0a1428] tracking-[0.18em] text-white transition hover:bg-[#11203d] sm:col-span-1"
+	>
+		Dealer Portal
+	</a>
 </div>

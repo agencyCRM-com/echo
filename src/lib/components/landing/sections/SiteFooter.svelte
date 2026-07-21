@@ -43,6 +43,7 @@
 					<a href={resolve('/about')} class="transition hover:text-white">About</a>
 					<a href="#!" class="transition hover:text-white">Resources</a>
 					<a href={resolve('/contact')} class="transition hover:text-white">Contact</a>
+					<a href={resolve('/dealer')} class="transition hover:text-white">Dealer Portal</a>
 				</nav>
 			</div>
 
