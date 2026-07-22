@@ -137,8 +137,8 @@ export const landingContent = {
 	footer: {
 		brand: 'ECHO',
 		copy: 'Powered by COPS Monitoring\nPowered by UCC',
-		phone: '651.243.2364',
-		contactEmail: 'hello@echoactivevideo.com'
+		phone: '800.308.0095',
+		contactEmail: 'sales@echoactivevideo.com'
 	}
 } as const;
 
@@ -268,8 +268,8 @@ export const contactContent = {
 	info: {
 		title: 'Get in touch with our team',
 		copy: "Whether you're an existing ECHO partner, a security integrator exploring your options, or you just have a quick question — we're here.",
-		phone: '651.342.2984',
-		email: 'hello@echoactivevideo.com',
+		phone: '800.308.0095',
+		email: 'sales@echoactivevideo.com',
 		serving: 'Security integrators across North America',
 		hours: {
 			title: 'Business Hours',

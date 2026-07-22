@@ -375,7 +375,7 @@
 						</p>
 					{:else if status === 'error'}
 						<p class="text-center text-[12px] font-medium text-[#c44b2b]">
-							Something went wrong. Please try again or email hello@echoactivevideo.com.
+							Something went wrong. Please try again or email sales@echoactivevideo.com.
 						</p>
 					{/if}
 
